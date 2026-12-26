@@ -26,3 +26,13 @@ test('falls back to a permitted duration', () => {
   const result = validatePermit({ category: 'napping', duration: 'forever' });
   assert.equal(result.permit.duration, 'A moment');
 });
+test('accepts a visitor-defined harmless activity under Other', () => {
+  const result = validatePermit({ category: 'other', customActivity: 'Holding a meeting with my houseplants' });
+  assert.equal(result.ok, true);
+  assert.equal(result.permit.category, 'Holding a meeting with my houseplants');
+  assert.equal(result.permit.authority, 'General Department of Pointless Matters');
+});
+test('requires a custom activity when Other is selected', () => {
+  const result = validatePermit({ category: 'other', customActivity: '   ' });
+  assert.equal(result.ok, false);
+});
