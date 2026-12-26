@@ -17,8 +17,13 @@ function cleanText(value, max) {
 
 function validatePermit(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return { ok: false, error: 'Please provide a valid application.' };
-  const category = CATEGORIES.find(item => item.id === input.category);
+  let category = CATEGORIES.find(item => item.id === input.category);
   if (!category) return { ok: false, error: 'Please choose one of the listed matters.' };
+  if (category.id === 'other') {
+    const customName = cleanText(input.customActivity, 70);
+    if (!customName) return { ok: false, error: 'Please describe your own pointless activity.' };
+    category = { ...category, name: customName };
+  }
   const applicant = cleanText(input.applicant, 48) || 'A Concerned Citizen';
   const details = cleanText(input.details, 160);
   const duration = ['A moment', 'One afternoon', 'One full day', 'Until further notice'].includes(input.duration) ? input.duration : 'A moment';
