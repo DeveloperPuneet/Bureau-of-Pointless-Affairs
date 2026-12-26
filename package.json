@@ -1,0 +1,19 @@
+{
+  "name": "bureau-of-pointless-affairs",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A fictional office issuing delightfully unnecessary permits for everyday nonsense.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/js/app.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0"
+  }
+}
