@@ -7,7 +7,7 @@ const { validatePermit } = require('./src/permit');
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
-const SITE_URL = String(process.env.SITE_URL || '').replace(/\/+$/, '');
+const SITE_URL = String(process.env.SITE_URL || 'https://bureau-of-pointless-affairs.onrender.com').replace(/\/+$/, '');
 
 app.disable('x-powered-by');
 app.set('trust proxy', process.env.TRUST_PROXY === '1' ? 1 : false);
