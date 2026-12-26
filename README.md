@@ -12,7 +12,7 @@
 
 - Responsive, calm administrative-inspired interface.
 - Stateless novelty permit generation.
-- Download a generated permit or share its text.
+- Download a generated permit as a PNG or create a shareable URL that reconstructs the novelty permit in another browser.
 - No user accounts, login, database or application-level permit storage.
 - About, Privacy, Terms, Contact and Accessibility pages.
 - Express security headers, request limits, validation and rate limiting.
@@ -62,7 +62,7 @@ Do not enable proxy trust unless your deployment topology requires it.
 
 ## Privacy and data handling
 
-The application does not use accounts, cookies for tracking, an application database or persistent permit storage. Form fields are sent to the server to validate and generate a response, then discarded by application code. Hosting providers may independently retain technical access/security logs such as IP addresses and request metadata. The site currently loads fonts from Google Fonts; see [Privacy Policy](public/privacy.html) for details.
+The application does not use accounts, cookies for tracking, an application database or persistent permit storage. Form fields are sent to the server to validate and generate a response, then discarded by application code. Share links encode permit details in the URL; anyone with the link can read them, and the query string may be included in hosting-provider access logs. Hosting providers may independently retain technical access/security logs such as IP addresses and request metadata. The site currently loads fonts from Google Fonts; see [Privacy Policy](public/privacy.html) for details.
 
 ## Project structure
 
