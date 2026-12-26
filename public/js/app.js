@@ -1,6 +1,24 @@
 (() => {
   'use strict';
   const $ = (selector, root = document) => root.querySelector(selector);
+  const preloader = $('#page-preloader');
+  if (preloader) {
+    let dismissed = false;
+    const dismissPreloader = () => {
+      if (dismissed) return;
+      dismissed = true;
+      preloader.classList.add('is-leaving');
+      window.setTimeout(() => preloader.remove(), 500);
+    };
+    if (document.readyState === 'complete') {
+      window.setTimeout(dismissPreloader, 350);
+    } else {
+      window.addEventListener('load', () => window.setTimeout(dismissPreloader, 350), { once: true });
+    }
+    // Never leave the page covered if a slow asset or connection delays the load event.
+    window.setTimeout(dismissPreloader, 2200);
+  }
+
   const year = $('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 
