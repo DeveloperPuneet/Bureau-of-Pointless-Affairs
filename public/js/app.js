@@ -68,20 +68,52 @@
   $('#close-dialog')?.addEventListener('click', () => dialog?.close());
   dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 
-  $('#download-permit')?.addEventListener('click', async () => {
+  $('#download-permit')?.addEventListener('click', () => {
     if (!currentPermit) return;
-    const card = $('#permit-artifact');
-    if (!card) return;
-    const { toPng } = await import('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/+esm');
-    try {
-      const dataUrl = await toPng(card, { pixelRatio: 2, backgroundColor: '#fffdf7' });
-      const link = document.createElement('a');
-      link.download = `BPA-${currentPermit.reference}.png`;
-      link.href = dataUrl; link.click();
-    } catch {
-      const text = permitText(currentPermit);
-      downloadBlob(text, `BPA-${currentPermit.reference}.txt`, 'text/plain;charset=utf-8');
-    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200; canvas.height = 1500;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#d8d2c4'; ctx.lineWidth = 3; ctx.strokeRect(34, 34, 1132, 1432);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#315b50'; ctx.font = '600 24px Arial'; ctx.fillText('BUREAU OF POINTLESS AFFAIRS', 600, 112);
+    ctx.fillStyle = '#b38a4a'; ctx.font = '54px Georgia'; ctx.fillText('✳', 600, 190);
+    ctx.fillStyle = '#202c2a'; ctx.font = 'bold 52px Georgia'; ctx.fillText('Certificate of', 600, 300); ctx.fillText('Unnecessary Activity', 600, 365);
+    ctx.fillStyle = '#687571'; ctx.font = '25px Georgia'; ctx.fillText('This entirely fictional certificate recognises that', 600, 450);
+    ctx.fillStyle = '#315b50'; ctx.font = 'bold 36px Arial'; ctx.fillText(currentPermit.applicant.slice(0, 36), 600, 515);
+    ctx.fillStyle = '#687571'; ctx.font = '24px Arial'; ctx.fillText('has applied to undertake this harmless affair:', 600, 570);
+    ctx.fillStyle = '#202c2a'; ctx.font = 'bold 34px Georgia'; ctx.fillText(currentPermit.category, 600, 650);
+    const wrap = (text, maxWidth, lineHeight, y) => {
+      const words = text.split(/\\s+/); let line = ''; let lineY = y;
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) { ctx.fillText(line, 600, lineY); line = word; lineY += lineHeight; }
+        else line = test;
+      }
+      if (line) ctx.fillText(line, 600, lineY);
+    };
+    ctx.fillStyle = '#687571'; ctx.font = '23px Arial';
+    wrap((currentPermit.details || 'No further explanation was considered necessary.').slice(0, 150), 900, 36, 720);
+    ctx.strokeStyle = '#ded9cc'; ctx.beginPath(); ctx.moveTo(130, 830); ctx.lineTo(1070, 830); ctx.stroke();
+    const fields = [['REFERENCE', currentPermit.reference], ['DURATION', currentPermit.duration], ['PROCESSING OFFICE', currentPermit.authority], ['IMAGINARY FEE', currentPermit.fee]];
+    ctx.textAlign = 'left';
+    fields.forEach((field, i) => {
+      const x = 150 + (i % 2) * 490, y = 900 + Math.floor(i / 2) * 125;
+      ctx.fillStyle = '#89938c'; ctx.font = '18px Arial'; ctx.fillText(field[0], x, y);
+      ctx.fillStyle = '#40574b'; ctx.font = 'bold 22px Arial'; ctx.fillText(String(field[1]).slice(0, 35), x, y + 38);
+    });
+    ctx.save(); ctx.translate(600, 1200); ctx.rotate(-.06); ctx.strokeStyle = '#b76c5f'; ctx.lineWidth = 6; ctx.strokeRect(-190, -45, 380, 90);
+    ctx.fillStyle = '#b76c5f'; ctx.textAlign = 'center'; ctx.font = 'bold 31px Arial'; ctx.fillText('NOT AN OFFICIAL DOCUMENT', 0, 11); ctx.restore();
+    ctx.fillStyle = '#202c2a'; ctx.textAlign = 'center'; ctx.font = 'bold 19px Arial'; ctx.fillText('NO LEGAL EFFECT WHATSOEVER', 600, 1340);
+    ctx.fillStyle = '#687571'; ctx.font = '16px Arial'; ctx.fillText('A fictional novelty certificate for entertainment only.', 600, 1380);
+    ctx.fillText('ISSUED ' + new Date(currentPermit.issuedAt).toLocaleDateString(), 600, 1430);
+    canvas.toBlob(blob => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url; link.download = 'BPA-' + currentPermit.reference + '.png'; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }, 'image/png');
   });
 
   function permitText(p) {
