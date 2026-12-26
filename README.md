@@ -12,7 +12,7 @@
 
 - Responsive, calm administrative-inspired interface.
 - Stateless novelty permit generation.
-- Download a generated permit as a PNG or create a shareable URL that reconstructs the novelty permit in another browser.
+- Download a generated novelty certificate as a high-resolution PNG or print-ready PDF.
 - No user accounts, login, database or application-level permit storage.
 - About, Privacy, Terms, Contact and Accessibility pages.
 - Express security headers, request limits, validation and rate limiting.
