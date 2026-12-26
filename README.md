@@ -18,6 +18,10 @@
 - Express security headers, request limits, validation and rate limiting.
 - Tests, GitHub Actions CI, issue templates and contribution guidance.
 
+## Project wiki
+
+See the [project wiki](docs/wiki/README.md) for the overview, generator guide, privacy and generation details, development notes, and SEO checklist.
+
 ## Requirements
 
 - Node.js 20 or later
