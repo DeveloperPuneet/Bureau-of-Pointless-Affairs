@@ -29,3 +29,19 @@
 .generated-permit .issuer-signature span{font:italic 11px Georgia,serif;color:#7c877f}
 .generated-permit .issuer-signature strong{font:700 15px var(--sans);color:#202c2a}
 .generated-permit .issuer-signature small{font:10px var(--sans);color:#687571}
+
+/* Print only the certificate so browsers can save a clean PDF. */
+#custom-activity-wrap[hidden]{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body.printing-permit *{visibility:hidden!important}
+  body.printing-permit #permit-dialog,
+  body.printing-permit #permit-dialog #permit-result,
+  body.printing-permit #permit-dialog #permit-artifact,
+  body.printing-permit #permit-dialog #permit-artifact *{visibility:visible!important}
+  body.printing-permit #permit-dialog{position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}
+  body.printing-permit #permit-dialog .dialog-head,
+  body.printing-permit #permit-dialog .dialog-actions,
+  body.printing-permit #permit-dialog .dialog-note{display:none!important}
+  body.printing-permit #permit-dialog #permit-artifact{margin:0!important;padding:14mm!important;break-inside:avoid;background:#fffdf7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
