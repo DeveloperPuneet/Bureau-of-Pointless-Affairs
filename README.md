@@ -6,7 +6,7 @@
 
 ![Project status](https://img.shields.io/badge/status-community%20project-315b50)
 ![Node](https://img.shields.io/badge/Node.js-20%2B-315b50)
-![License](https://img.shields.io/badge/license-MIT-blue)
+![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 ## Features
 
@@ -60,13 +60,14 @@ npm start
 | --- | --- | --- |
 | `PORT` | `3000` | HTTP port |
 | `NODE_ENV` | unset | Set to `production` for production headers and static caching |
-| `TRUST_PROXY` | `0` | Set to `1` only behind one trusted reverse proxy |\n| `SITE_URL` | unset | Public HTTPS origin, e.g. `https://example.com`; enables the XML sitemap and sitemap reference in robots.txt |
+| `TRUST_PROXY` | `0` | Set to `1` only behind one trusted reverse proxy |
+| `SITE_URL` | unset | Public HTTPS origin, e.g. `https://example.com`; enables the XML sitemap and sitemap reference in robots.txt |
 
 Do not enable proxy trust unless your deployment topology requires it.
 
 ## Privacy and data handling
 
-The application does not use accounts, cookies for tracking, an application database or persistent permit storage. Form fields are sent to the server to validate and generate a response, then discarded by application code. Share links encode permit details in the URL; anyone with the link can read them, and the query string may be included in hosting-provider access logs. Hosting providers may independently retain technical access/security logs such as IP addresses and request metadata. The site currently loads fonts from Google Fonts; see [Privacy Policy](public/privacy.html) for details.
+The application does not use accounts, cookies for tracking, an application database or persistent permit storage. Form fields are sent to the server to validate and generate a response, then discarded by application code. Hosting providers may independently retain technical access/security logs such as IP addresses and request metadata. The site currently loads fonts from Google Fonts; see [Privacy Policy](public/privacy.html) for details.
 
 ## Project structure
 
@@ -77,7 +78,8 @@ The application does not use accounts, cookies for tracking, an application data
 │   ├── js/app.js
 │   ├── index.html
 │   └── *.html              # Legal and information pages
-├── src/permit.js           # Stateless permit validation and generation\n├── docs/wiki/              # Project wiki and contributor documentation
+├── src/permit.js           # Stateless permit validation and generation
+├── docs/wiki/              # Project wiki and contributor documentation
 ├── test/permit.test.js
 ├── .github/                # CI, issue and pull request templates
 ├── server.js
@@ -96,7 +98,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), follow the [Code of Conduct](CODE_OF_CO
 
 ## License
 
-The source code is licensed under the [MIT License](LICENSE).
+The source code is licensed under the **GNU General Public License v3.0 only (GPL-3.0-only)**. See [LICENSE](LICENSE) for the complete terms.
 
 ---
 
