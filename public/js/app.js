@@ -55,6 +55,7 @@
       <p>${escapeHTML(permit.details || 'No further explanation was considered necessary.')}</p>
       <div class="permit-meta"><div><span>REFERENCE</span><strong>${escapeHTML(permit.reference)}</strong></div><div><span>REQUESTED DURATION</span><strong>${escapeHTML(permit.duration)}</strong></div><div><span>PROCESSING OFFICE</span><strong>${escapeHTML(permit.authority)}</strong></div><div><span>IMAGINARY FEE</span><strong>${escapeHTML(permit.fee)}</strong></div></div>
       <div class="not-official">NOT AN OFFICIAL DOCUMENT</div><p><strong>NO LEGAL EFFECT WHATSOEVER.</strong><br>This novelty certificate grants no rights, permission, exemption or authorization.</p>
+      <div class="issuer-signature"><span>Issued by</span><strong>Puneet Kumar Mishra</strong><small>Head of Department · Bureau of Pointless Affairs</small></div>
       <div class="doc-bottom">ISSUED FOR ENTERTAINMENT · ${new Date(permit.issuedAt).toLocaleDateString()}</div>
     </article>`;
   }
@@ -88,44 +89,111 @@
 
   $('#download-permit')?.addEventListener('click', () => {
     if (!currentPermit) return;
+    // High-resolution A4-style certificate with measured text wrapping.
     const canvas = document.createElement('canvas');
-    canvas.width = 1200; canvas.height = 1500;
+    canvas.width = 1600; canvas.height = 2260;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = '#d8d2c4'; ctx.lineWidth = 3; ctx.strokeRect(34, 34, 1132, 1432);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#315b50'; ctx.font = '600 24px Arial'; ctx.fillText('BUREAU OF POINTLESS AFFAIRS', 600, 112);
-    ctx.fillStyle = '#b38a4a'; ctx.font = '54px Georgia'; ctx.fillText('✳', 600, 190);
-    ctx.fillStyle = '#202c2a'; ctx.font = 'bold 52px Georgia'; ctx.fillText('Certificate of', 600, 300); ctx.fillText('Unnecessary Activity', 600, 365);
-    ctx.fillStyle = '#687571'; ctx.font = '25px Georgia'; ctx.fillText('This entirely fictional certificate recognises that', 600, 450);
-    ctx.fillStyle = '#315b50'; ctx.font = 'bold 36px Arial'; ctx.fillText(currentPermit.applicant.slice(0, 36), 600, 515);
-    ctx.fillStyle = '#687571'; ctx.font = '24px Arial'; ctx.fillText('has applied to undertake this harmless affair:', 600, 570);
-    ctx.fillStyle = '#202c2a'; ctx.font = 'bold 34px Georgia'; ctx.fillText(currentPermit.category, 600, 650);
-    const wrap = (text, maxWidth, lineHeight, y) => {
-      const words = text.split(/\\s+/); let line = ''; let lineY = y;
-      for (const word of words) {
-        const test = line ? line + ' ' + word : word;
-        if (ctx.measureText(test).width > maxWidth && line) { ctx.fillText(line, 600, lineY); line = word; lineY += lineHeight; }
-        else line = test;
-      }
-      if (line) ctx.fillText(line, 600, lineY);
+    const W = canvas.width, H = canvas.height, center = W / 2;
+    const ink = '#202c2a', green = '#315b50', muted = '#687571';
+    const gold = '#b38a4a', line = '#d8d2c4', red = '#ad665b';
+    ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = line; ctx.lineWidth = 3; ctx.strokeRect(42, 42, W - 84, H - 84);
+    ctx.strokeStyle = '#eee9dc'; ctx.lineWidth = 1; ctx.strokeRect(58, 58, W - 116, H - 116);
+
+    const text = (value, y, font, color = ink, align = 'center') => {
+      ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.font = font;
+      ctx.fillStyle = color; ctx.fillText(String(value), align === 'center' ? center : 150, y);
     };
-    ctx.fillStyle = '#687571'; ctx.font = '23px Arial';
-    wrap((currentPermit.details || 'No further explanation was considered necessary.').slice(0, 150), 900, 36, 720);
-    ctx.strokeStyle = '#ded9cc'; ctx.beginPath(); ctx.moveTo(130, 830); ctx.lineTo(1070, 830); ctx.stroke();
-    const fields = [['REFERENCE', currentPermit.reference], ['DURATION', currentPermit.duration], ['PROCESSING OFFICE', currentPermit.authority], ['IMAGINARY FEE', currentPermit.fee]];
-    ctx.textAlign = 'left';
+    const wrap = (value, maxWidth, lineHeight, y, font, color = muted, maxLines = 3) => {
+      ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center';
+      const words = String(value || '').trim().split(/\s+/);
+      let line = '', lines = [];
+      for (const word of words) {
+        const candidate = line ? line + ' ' + word : word;
+        if (ctx.measureText(candidate).width > maxWidth && line) {
+          lines.push(line); line = word;
+        } else line = candidate;
+      }
+      if (line) lines.push(line);
+      if (lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        let last = lines[maxLines - 1];
+        while (ctx.measureText(last + '…').width > maxWidth && last.length) last = last.slice(0, -1);
+        lines[maxLines - 1] = last.trimEnd() + '…';
+      }
+      lines.forEach((item, i) => ctx.fillText(item, center, y + i * lineHeight));
+      return lines.length * lineHeight;
+    };
+
+    // Bureau heading and decorative seal.
+    text('BUREAU OF POINTLESS AFFAIRS', 170, '700 25px Arial', green);
+    text('INDEPENDENT FICTIONAL OFFICE', 210, '16px Arial', muted);
+    ctx.strokeStyle = gold; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(center, 300, 42, 0, Math.PI * 2); ctx.stroke();
+    ctx.font = '42px Georgia'; ctx.fillStyle = green; ctx.textAlign = 'center';
+    ctx.fillText('B', center, 315);
+    ctx.font = '19px Arial'; ctx.fillStyle = gold; ctx.fillText('✳', center + 25, 275);
+
+    text('CERTIFICATE OF', 470, 'bold 60px Georgia');
+    text('UNNECESSARY ACTIVITY', 545, 'bold 60px Georgia');
+    ctx.strokeStyle = gold; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(590, 600); ctx.lineTo(1010, 600); ctx.stroke();
+
+    text('This entirely fictional certificate recognises that', 690, '28px Georgia', muted);
+    const applicant = String(currentPermit.applicant || 'A Concerned Citizen').slice(0, 48);
+    text(applicant, 770, 'bold 43px Arial', green);
+    text('has applied to undertake the following harmless affair:', 830, '25px Arial', muted);
+    const categoryHeight = wrap(currentPermit.category, 1180, 54, 925, 'bold 42px Georgia', ink, 2);
+    const detailY = 925 + categoryHeight + 28;
+    const detailHeight = wrap(currentPermit.details || 'No further explanation was considered necessary.',
+      1120, 38, detailY, '25px Georgia', muted, 3);
+
+    const ruleY = Math.max(1160, detailY + detailHeight + 55);
+    ctx.strokeStyle = line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(170, ruleY); ctx.lineTo(1430, ruleY); ctx.stroke();
+
+    const fields = [
+      ['REFERENCE', currentPermit.reference],
+      ['DURATION', currentPermit.duration],
+      ['PROCESSING OFFICE', currentPermit.authority],
+      ['IMAGINARY FEE', currentPermit.fee]
+    ];
+    const fieldTop = ruleY + 100;
     fields.forEach((field, i) => {
-      const x = 150 + (i % 2) * 490, y = 900 + Math.floor(i / 2) * 125;
-      ctx.fillStyle = '#89938c'; ctx.font = '18px Arial'; ctx.fillText(field[0], x, y);
-      ctx.fillStyle = '#40574b'; ctx.font = 'bold 22px Arial'; ctx.fillText(String(field[1]).slice(0, 35), x, y + 38);
+      const x = 190 + (i % 2) * 650;
+      const y = fieldTop + Math.floor(i / 2) * 145;
+      ctx.textAlign = 'left'; ctx.fillStyle = '#89938c'; ctx.font = '18px Arial';
+      ctx.fillText(field[0], x, y);
+      ctx.fillStyle = green; ctx.font = 'bold 27px Arial';
+      const value = String(field[1] ?? '');
+      ctx.fillText(value.length > 42 ? value.slice(0, 39) + '…' : value, x, y + 43);
     });
-    ctx.save(); ctx.translate(600, 1200); ctx.rotate(-.06); ctx.strokeStyle = '#b76c5f'; ctx.lineWidth = 6; ctx.strokeRect(-190, -45, 380, 90);
-    ctx.fillStyle = '#b76c5f'; ctx.textAlign = 'center'; ctx.font = 'bold 31px Arial'; ctx.fillText('NOT AN OFFICIAL DOCUMENT', 0, 11); ctx.restore();
-    ctx.fillStyle = '#202c2a'; ctx.textAlign = 'center'; ctx.font = 'bold 19px Arial'; ctx.fillText('NO LEGAL EFFECT WHATSOEVER', 600, 1340);
-    ctx.fillStyle = '#687571'; ctx.font = '16px Arial'; ctx.fillText('A fictional novelty certificate for entertainment only.', 600, 1380);
-    ctx.fillText('ISSUED ' + new Date(currentPermit.issuedAt).toLocaleDateString(), 600, 1430);
+
+    // Clearly fictional status stamp.
+    const stampY = Math.min(fieldTop + 390, 1785);
+    ctx.save(); ctx.translate(center, stampY); ctx.rotate(-.045);
+    ctx.strokeStyle = red; ctx.lineWidth = 6; ctx.strokeRect(-290, -52, 580, 104);
+    ctx.fillStyle = red; ctx.textAlign = 'center'; ctx.font = 'bold 39px Arial';
+    ctx.fillText('NOT AN OFFICIAL DOCUMENT', 0, 13); ctx.restore();
+
+    // Fictional issuing authority.
+    const signY = stampY + 190;
+    ctx.textAlign = 'center'; ctx.fillStyle = muted; ctx.font = 'italic 22px Georgia';
+    ctx.fillText('Issued by', center, signY);
+    ctx.fillStyle = ink; ctx.font = 'bold 34px Arial';
+    ctx.fillText('Puneet Kumar Mishra', center, signY + 52);
+    ctx.fillStyle = green; ctx.font = '22px Arial';
+    ctx.fillText('Head of Department', center, signY + 91);
+    ctx.fillStyle = muted; ctx.font = '17px Arial';
+    ctx.fillText('Bureau of Pointless Affairs · Fictional Office', center, signY + 125);
+
+    ctx.strokeStyle = line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(170, 2070); ctx.lineTo(1430, 2070); ctx.stroke();
+    text('NO LEGAL EFFECT WHATSOEVER', 2120, 'bold 22px Arial', ink);
+    text('A fictional novelty certificate for entertainment only. It grants no rights or authorization.', 2160, '17px Arial', muted);
+    text('ISSUED ' + new Date(currentPermit.issuedAt).toLocaleDateString(), 2200, '16px Arial', muted);
+
     canvas.toBlob(blob => {
       if (!blob) return;
       const url = URL.createObjectURL(blob), link = document.createElement('a');
