@@ -59,7 +59,6 @@ app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'Bureau of P
 const publicPages = ['/', '/about.html', '/privacy.html', '/terms.html', '/contact.html', '/accessibility.html'];
 app.get('/robots.txt', (_req, res) => {
   res.type('text/plain').send(`User-agent: *\nAllow: /\n${SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml\n` : ''}`);
-    (SITE_URL ? 'Sitemap: ' + SITE_URL + '/sitemap.xml\\n' : ''));
 });
 app.get('/sitemap.xml', (_req, res) => {
   if (!SITE_URL || !SITE_URL.startsWith('https://')) {
