@@ -60,6 +60,17 @@
     </article>`;
   }
 
+  const categorySelect = $('#category');
+  const customActivity = $('#custom-activity');
+  const customActivityWrap = $('#custom-activity-wrap');
+  function syncCustomActivity() {
+    const isCustom = categorySelect?.value === 'other';
+    if (customActivityWrap) customActivityWrap.hidden = !isCustom;
+    if (customActivity) customActivity.required = Boolean(isCustom);
+  }
+  categorySelect?.addEventListener('change', syncCustomActivity);
+  syncCustomActivity();
+
   form?.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -86,6 +97,14 @@
 
   $('#close-dialog')?.addEventListener('click', () => dialog?.close());
   dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+
+
+  $('#download-pdf')?.addEventListener('click', () => {
+    if (!currentPermit) return;
+    document.body.classList.add('printing-permit');
+    window.print();
+    window.setTimeout(() => document.body.classList.remove('printing-permit'), 800);
+  });
 
   $('#download-permit')?.addEventListener('click', () => {
     if (!currentPermit) return;
@@ -223,40 +242,4 @@
     $('#appeal-permit').textContent = 'Appeal reviewed ✓';
   });
 
-  function makeShareUrl(permit) {
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(permit))));
-    const url = new URL('/', window.location.origin);
-    url.searchParams.set('permit', encoded);
-    return url.toString();
-  }
-  $('#share-permit')?.addEventListener('click', async () => {
-    if (!currentPermit) return;
-    const url = makeShareUrl(currentPermit);
-    try {
-      if (navigator.share) await navigator.share({ title: 'My pointless permit', text: 'A novelty permit from the Bureau of Pointless Affairs.', url });
-      else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url);
-        $('#share-permit').textContent = 'Link copied ✓';
-      } else downloadBlob(url, 'pointless-permit-link.txt', 'text/plain;charset=utf-8');
-    } catch (error) { if (error.name !== 'AbortError') $('#share-permit').textContent = 'Sharing unavailable'; }
-  });
-
-  const shared = new URLSearchParams(window.location.search).get('permit');
-  if (shared) {
-    try {
-      const p = JSON.parse(decodeURIComponent(escape(atob(shared))));
-      if (p && typeof p === 'object' && typeof p.reference === 'string' &&
-          typeof p.category === 'string' && typeof p.applicant === 'string' &&
-          typeof p.authority === 'string' && typeof p.duration === 'string') {
-        currentPermit = {
-          reference: p.reference.slice(0, 40), applicant: p.applicant.slice(0, 48),
-          category: p.category.slice(0, 80), details: String(p.details || '').slice(0, 160),
-          authority: p.authority.slice(0, 100), duration: p.duration.slice(0, 40),
-          fee: String(p.fee || 'No fee').slice(0, 80), issuedAt: p.issuedAt || new Date().toISOString()
-        };
-        renderPermit(currentPermit);
-        dialog?.showModal();
-      }
-    } catch { if (message) message.textContent = 'This shared permit link could not be read.'; }
-  }
 })();
