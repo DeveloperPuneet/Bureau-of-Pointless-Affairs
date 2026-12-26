@@ -1,0 +1,28 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { validatePermit } = require('../src/permit');
+
+test('creates a novelty permit for a valid category', () => {
+  const result = validatePermit({ category: 'snacking', applicant: 'A Citizen', duration: 'One afternoon' });
+  assert.equal(result.ok, true);
+  assert.equal(result.permit.category, 'Unscheduled Snacking');
+  assert.match(result.permit.reference, /^BPA-\d{4}-[A-Z0-9]{6}$/);
+});
+test('rejects unknown categories', () => {
+  assert.equal(validatePermit({ category: 'official' }).ok, false);
+});
+test('uses a generic applicant when name is blank', () => {
+  const result = validatePermit({ category: 'doing-nothing', applicant: '   ' });
+  assert.equal(result.permit.applicant, 'A Concerned Citizen');
+});
+test('strips angle brackets and limits optional details', () => {
+  const result = validatePermit({ category: 'other', details: '<script>alert(1)</script>' + 'x'.repeat(200) });
+  assert.equal(result.ok, true);
+  assert.ok(!result.permit.details.includes('<'));
+  assert.ok(result.permit.details.length <= 160);
+});
+test('falls back to a permitted duration', () => {
+  const result = validatePermit({ category: 'napping', duration: 'forever' });
+  assert.equal(result.permit.duration, 'A moment');
+});
