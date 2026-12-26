@@ -17,7 +17,7 @@ test('uses a generic applicant when name is blank', () => {
   assert.equal(result.permit.applicant, 'A Concerned Citizen');
 });
 test('strips angle brackets and limits optional details', () => {
-  const result = validatePermit({ category: 'other', details: '<script>alert(1)</script>' + 'x'.repeat(200) });
+  const result = validatePermit({ category: 'other', customActivity: 'Testing input cleanup', details: '<script>alert(1)</script>' + 'x'.repeat(200) });
   assert.equal(result.ok, true);
   assert.ok(!result.permit.details.includes('<'));
   assert.ok(result.permit.details.length <= 160);
