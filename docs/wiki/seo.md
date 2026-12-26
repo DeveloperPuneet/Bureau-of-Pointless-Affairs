@@ -4,10 +4,10 @@ The project includes descriptive page titles, a search-focused homepage descript
 
 ## Configure the live domain
 
-Set `SITE_URL` in the production environment to the exact public HTTPS origin, without a trailing slash. Example:
+The production domain is https://bureau-of-pointless-affairs.onrender.com. The server now uses it as the default, so the sitemap and robots directive work without manually setting an environment variable. If you later connect a custom domain, set `SITE_URL` in the production environment to that exact public HTTPS origin, without a trailing slash. Example:
 
 ```text
-SITE_URL=https://your-real-domain.example
+SITE_URL=https://bureau-of-pointless-affairs.onrender.com
 ```
 
 The application then serves:
