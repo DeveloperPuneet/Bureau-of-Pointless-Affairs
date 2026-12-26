@@ -125,6 +125,18 @@
     const a = document.createElement('a'); a.href = url; a.download = name; a.click();
     URL.revokeObjectURL(url);
   }
+  $('#appeal-permit')?.addEventListener('click', () => {
+    if (!currentPermit) return;
+    const existing = $('#appeal-notice');
+    if (existing) { existing.remove(); $('#appeal-permit').textContent = 'Appeal already reviewed'; return; }
+    const notice = document.createElement('section');
+    notice.id = 'appeal-notice';
+    notice.className = 'generated-permit';
+    notice.innerHTML = '<div class="doc-kicker">OFFICE OF APPEALS & UNNECESSARY REVIEWS</div><h2>Appeal declined.</h2><p>Your request for reconsideration has been reviewed by a committee that was not available at the time of writing.</p><p><strong>Reason:</strong> The original decision was already sufficiently pointless.</p><p><strong>Further action:</strong> Please submit no further paperwork. Or do. We cannot stop you.</p><div class="not-official">NOT AN OFFICIAL DECISION</div>';
+    result.appendChild(notice);
+    $('#appeal-permit').textContent = 'Appeal reviewed ✓';
+  });
+
   function makeShareUrl(permit) {
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(permit))));
     const url = new URL('/', window.location.origin);
