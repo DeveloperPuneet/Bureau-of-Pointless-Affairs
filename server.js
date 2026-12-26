@@ -7,7 +7,7 @@ const { validatePermit } = require('./src/permit');
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
-const SITE_URL = String(process.env.SITE_URL || '').replace(/\\/$/, '');
+const SITE_URL = String(process.env.SITE_URL || '').replace(/\/+$/, '');
 
 app.disable('x-powered-by');
 app.set('trust proxy', process.env.TRUST_PROXY === '1' ? 1 : false);
@@ -58,11 +58,11 @@ app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'Bureau of P
 
 const publicPages = ['/', '/about.html', '/privacy.html', '/terms.html', '/contact.html', '/accessibility.html'];
 app.get('/robots.txt', (_req, res) => {
-  res.type('text/plain').send('User-agent: *\\nAllow: /\\n' +
+  res.type('text/plain').send(`User-agent: *\nAllow: /\n${SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml\n` : ''}`);
     (SITE_URL ? 'Sitemap: ' + SITE_URL + '/sitemap.xml\\n' : ''));
 });
 app.get('/sitemap.xml', (_req, res) => {
-  if (!SITE_URL || !/^https:\\/\\//i.test(SITE_URL)) {
+  if (!SITE_URL || !SITE_URL.startsWith('https://')) {
     return res.status(503).type('text/plain').send('Set SITE_URL to your public HTTPS website URL to publish the sitemap.');
   }
   const urls = publicPages.map((page, index) =>
