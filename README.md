@@ -56,7 +56,7 @@ npm start
 | --- | --- | --- |
 | `PORT` | `3000` | HTTP port |
 | `NODE_ENV` | unset | Set to `production` for production headers and static caching |
-| `TRUST_PROXY` | `0` | Set to `1` only behind one trusted reverse proxy |
+| `TRUST_PROXY` | `0` | Set to `1` only behind one trusted reverse proxy |\n| `SITE_URL` | unset | Public HTTPS origin, e.g. `https://example.com`; enables the XML sitemap and sitemap reference in robots.txt |
 
 Do not enable proxy trust unless your deployment topology requires it.
 
@@ -73,7 +73,7 @@ The application does not use accounts, cookies for tracking, an application data
 │   ├── js/app.js
 │   ├── index.html
 │   └── *.html              # Legal and information pages
-├── src/permit.js           # Stateless permit validation and generation
+├── src/permit.js           # Stateless permit validation and generation\n├── docs/wiki/              # Project wiki and contributor documentation
 ├── test/permit.test.js
 ├── .github/                # CI, issue and pull request templates
 ├── server.js
