@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { validatePermit } = require('../src/permit');
+const { createReference, validatePermit } = require('../src/permit');
 
 test('creates a novelty permit for a valid category', () => {
   const result = validatePermit({ category: 'snacking', applicant: 'A Citizen', duration: 'One afternoon' });
@@ -9,6 +9,16 @@ test('creates a novelty permit for a valid category', () => {
   assert.equal(result.permit.category, 'Unscheduled Snacking');
   assert.match(result.permit.reference, /^BPA-\d{4}-[A-Z0-9]{6}$/);
 });
+test('reference number is deterministic from applicant, activity and UTC date', () => {
+  const issuedAt = '2027-01-01T12:34:56.000Z';
+  const first = createReference('A Citizen', 'Unscheduled Snacking', issuedAt);
+  const second = createReference('A Citizen', 'Unscheduled Snacking', issuedAt);
+  assert.equal(first, second);
+  assert.match(first, /^BPA-2027-[A-F0-9]{10}$/);
+  assert.notEqual(first, createReference('Another Citizen', 'Unscheduled Snacking', issuedAt));
+  assert.notEqual(first, createReference('A Citizen', 'Extended Napping', issuedAt));
+});
+
 test('rejects unknown categories', () => {
   assert.equal(validatePermit({ category: 'official' }).ok, false);
 });
