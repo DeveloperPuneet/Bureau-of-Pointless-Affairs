@@ -54,6 +54,7 @@
       <h3>${escapeHTML(permit.category)}</h3>
       <p>${escapeHTML(permit.details || 'No further explanation was considered necessary.')}</p>
       <div class="permit-meta"><div><span>REFERENCE</span><strong>${escapeHTML(permit.reference)}</strong></div><div><span>REQUESTED DURATION</span><strong>${escapeHTML(permit.duration)}</strong></div><div><span>PROCESSING OFFICE</span><strong>${escapeHTML(permit.authority)}</strong></div><div><span>IMAGINARY FEE</span><strong>${escapeHTML(permit.fee)}</strong></div></div>
+      <p class="reference-method">Reference number: SHA-256 of applicant name, activity and UTC issue date (first 10 hexadecimal characters). Recalculate these details to check the reference.</p>
       <div class="not-official">NOT AN OFFICIAL DOCUMENT</div><p><strong>NO LEGAL EFFECT WHATSOEVER.</strong><br>This novelty certificate grants no rights, permission, exemption or authorization.</p>
       <div class="issuer-signature"><span>Issued by</span><strong>Puneet Kumar Mishra</strong><small>Head of Department · Bureau of Pointless Affairs</small></div>
       <div class="doc-bottom">ISSUED FOR ENTERTAINMENT · ${new Date(permit.issuedAt).toLocaleDateString()}</div>
