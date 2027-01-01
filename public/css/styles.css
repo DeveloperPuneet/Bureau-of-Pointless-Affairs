@@ -45,3 +45,28 @@
   body.printing-permit #permit-dialog .dialog-note{display:none!important}
   body.printing-permit #permit-dialog #permit-artifact{margin:0!important;padding:14mm!important;break-inside:avoid;background:#fffdf7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+
+/* Compact, single-sheet certificate printing. */
+.reference-method{margin:12px auto 0!important;max-width:440px;font:9px/1.45 var(--sans)!important;color:#7b867e!important}
+@media print{
+  @page{size:A4 portrait;margin:6mm}
+  html,body{width:100%!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important}
+  body.printing-permit{min-height:0!important}
+  body.printing-permit #permit-dialog{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  body.printing-permit #permit-dialog #permit-result{display:block!important;width:100%!important}
+  body.printing-permit #permit-dialog #permit-artifact{width:100%!important;height:275mm!important;max-height:275mm!important;overflow:hidden!important;margin:0!important;padding:8mm 10mm!important;box-sizing:border-box!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  body.printing-permit #permit-artifact .doc-emblem{width:42px!important;height:42px!important;margin:0 auto 5px!important}
+  body.printing-permit #permit-artifact h2{font-size:21px!important;line-height:1.12!important;margin:7px 0!important}
+  body.printing-permit #permit-artifact p{font-size:10px!important;line-height:1.35!important;margin:6px 0!important}
+  body.printing-permit #permit-artifact h3{font-size:16px!important;margin:8px 0!important}
+  body.printing-permit #permit-artifact .permit-meta{gap:7px 12px!important;padding-top:9px!important;margin-top:10px!important}
+  body.printing-permit #permit-artifact .permit-meta span{font-size:7px!important}
+  body.printing-permit #permit-artifact .permit-meta strong{font-size:8px!important;overflow-wrap:anywhere}
+  body.printing-permit #permit-artifact .not-official{margin-top:10px!important;padding:3px 8px!important;font-size:8px!important}
+  body.printing-permit #permit-artifact .issuer-signature{margin:12px auto 5px!important;padding-top:8px!important;gap:1px!important}
+  body.printing-permit #permit-artifact .issuer-signature strong{font-size:12px!important}
+  body.printing-permit #permit-artifact .issuer-signature small{font-size:8px!important}
+  body.printing-permit #permit-artifact .reference-method{font-size:7px!important;margin-top:6px!important}
+  body.printing-permit #permit-artifact .doc-bottom{font-size:7px!important;margin-top:8px!important}
+}
